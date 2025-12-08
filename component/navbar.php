@@ -14,8 +14,8 @@ if ($cart_result->num_rows > 0) {
 
 <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top mb-4">
   <div class="container">
-    <a class="navbar-brand fw-bold" href="productlist.php" style="color: #6C5CE7;">
-      MyStore
+    <a class="navbar-brand fw-bold" href="productlist.php" style="color: #39FF14;">
+      Grocerithm
     </a>
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
@@ -32,7 +32,7 @@ if ($cart_result->num_rows > 0) {
         <li class="nav-item">
           <a class="nav-link btn btn-sm ms-2 px-3 text-white" 
              href="usercart.php" 
-             style="background-color: #6C5CE7; border-radius: 50rem;">
+             style="background-color: #39FF14; border-radius: 50rem;">
              Cart <span class="badge bg-white text-dark ms-1 rounded-pill"><?php echo $cart_count; ?></span>
           </a>
         </li>

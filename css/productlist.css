@@ -1,5 +1,5 @@
 :root {
-    --primary-color: #6C5CE7;
+    --primary-color: #32CD32;
     --light-bg: #f8f8f8;
     --white: #ffffff;
     --text-dark: #343a40;
@@ -72,4 +72,117 @@ body {
 .product-details input[type="number"]:focus {
     border-color: var(--primary-color);
     box-shadow: none;
+}
+
+/* ----------------------------------- */
+/* MODERN CUSTOM MODAL STYLES         */
+/* ----------------------------------- */
+
+/* The Overlay - covers the whole screen */
+.custom-modal-overlay {
+    position: fixed; /* This takes it out of flow so it doesn't sit at the bottom */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6); /* Dark background */
+    backdrop-filter: blur(4px);      /* Blur effect */
+    z-index: 9999;                   /* Sit on top of everything */
+    display: flex;                   /* Use Flexbox to center the card */
+    justify-content: center;         /* Horizontal Center */
+    align-items: center;             /* Vertical Center */
+    
+    /* Animation States */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* 2. The Active State: Added by JS to show the modal */
+.custom-modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* 3. The Card: White box in the middle */
+.custom-modal-card {
+    background: #ffffff;
+    width: 90%;
+    max-width: 400px;
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    text-align: center;
+    transform: scale(0.9); /* Start slightly smaller */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Bouncy pop */
+}
+
+/* Scale up when active */
+.custom-modal-overlay.active .custom-modal-card {
+    transform: scale(1);
+}
+
+/* 4. Icon and Text Styling */
+.modal-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(50, 205, 50, 0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+}
+
+.modal-icon svg {
+    width: 32px;
+    height: 32px;
+    stroke: #32CD32;
+}
+
+.modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 0.5rem;
+}
+
+.modal-text {
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+/* 5. Buttons */
+.modal-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-modal-primary, .btn-modal-secondary {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+}
+
+.btn-modal-primary {
+    background-color: #32CD32;
+    color: white;
+    border: none;
+}
+.btn-modal-primary:hover {
+    background-color: #28a745;
+}
+
+.btn-modal-secondary {
+    background-color: transparent;
+    border: 1px solid #e0e0e0;
+    color: #666;
+}
+.btn-modal-secondary:hover {
+    background-color: #f8f9fa;
 }
